@@ -1,0 +1,292 @@
+﻿<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>秋刀鱼 · 个人主页</title>
+<meta name="description" content="秋刀鱼的个人主页：三角洲行动、三国杀、Minecraft 等游戏，爱好枪械、棋牌与 DIY 游戏，最近在折腾 AI agent。">
+<meta name="theme-color" content="#0B0E13">
+<meta property="og:type" content="profile">
+<meta property="og:title" content="秋刀鱼 · 个人主页">
+<meta property="og:description" content="玩家 · 爱折腾的猫。三角洲行动、三国杀、Minecraft，喜欢枪械和棋牌。">
+<meta name="twitter:card" content="summary">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%235B8CFF'/%3E%3Cellipse cx='28' cy='32' rx='15' ry='9' fill='%23fff'/%3E%3Cpath d='M42 32l12-8v16z' fill='%23fff'/%3E%3Ccircle cx='22' cy='30' r='2.2' fill='%235B8CFF'/%3E%3C/svg%3E">
+<style>
+:root{
+  --bg:#0B0E13;
+  --card:#141922;
+  --card-hi:#1A2130;
+  --line:rgba(255,255,255,.07);
+  --line-hi:rgba(255,255,255,.14);
+  --tx:#E6EAF2;
+  --mut:#98A2B3;
+  --dim:#7B8697;
+  --a1:#5B8CFF;
+  --a2:#8B5CF6;
+  --grad:linear-gradient(135deg,#5B8CFF,#8B5CF6);
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{
+  margin:0;background:var(--bg);color:var(--tx);
+  font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei","Noto Sans SC",system-ui,sans-serif;
+  line-height:1.6;overflow-x:hidden;
+  -webkit-font-smoothing:antialiased;
+}
+.glow{position:fixed;border-radius:50%;filter:blur(110px);pointer-events:none;z-index:0}
+.glow-a{width:520px;height:520px;left:-160px;top:-180px;background:rgba(91,140,255,.30)}
+.glow-b{width:460px;height:460px;right:-140px;top:120px;background:rgba(139,92,246,.22)}
+main{position:relative;z-index:1;max-width:900px;margin:0 auto;padding:56px 22px 40px}
+
+/* ---------- Hero ---------- */
+.hero{text-align:center;animation:rise .6s ease both}
+.mark{
+  width:96px;height:96px;margin:0 auto 22px;border-radius:26px;
+  background:var(--grad);padding:2px;
+  box-shadow:0 18px 40px rgba(91,140,255,.28);
+}
+.mark .inner{
+  width:100%;height:100%;border-radius:24px;background:#0F141C;
+  display:flex;align-items:center;justify-content:center;
+}
+.mark svg{width:52px;height:52px}
+h1{margin:0;font-size:clamp(32px,6.5vw,50px);font-weight:700;letter-spacing:.01em}
+.tag{
+  margin:10px 0 0;font-size:15px;font-weight:600;letter-spacing:.08em;
+  background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent;
+}
+.bio{max-width:600px;margin:16px auto 0;color:var(--mut);font-size:15.5px;line-height:1.9}
+
+/* ---------- Section ---------- */
+section{margin-top:58px}
+h2{
+  display:flex;align-items:center;gap:10px;margin:0 0 20px;
+  font-size:13px;font-weight:600;letter-spacing:.16em;color:var(--mut);
+}
+h2::before{content:"";width:20px;height:3px;border-radius:2px;background:var(--grad)}
+
+/* ---------- Games ---------- */
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(196px,1fr));gap:12px}
+.card{
+  display:block;padding:16px 18px;border:1px solid var(--line);border-radius:14px;
+  background:var(--card);color:inherit;text-decoration:none;
+  transition:transform .18s ease,border-color .18s ease,background .18s ease;
+}
+.card:hover{transform:translateY(-3px);border-color:rgba(91,140,255,.45);background:var(--card-hi)}
+.card .row{display:flex;align-items:baseline;justify-content:space-between;gap:8px}
+.card .name{display:block;font-size:16px;font-weight:600}
+.card .ext{flex:none;font-size:12px;color:var(--dim);opacity:.5;transition:opacity .18s,color .18s}
+.card:hover .ext{opacity:1;color:#8FB0FF}
+.card .note{display:block;margin-top:5px;font-size:12.5px;color:var(--dim)}
+
+/* ---------- Chips ---------- */
+.chips{display:flex;flex-wrap:wrap;gap:10px;justify-content:flex-start;margin:0;padding:0;list-style:none}
+.chips li{
+  padding:8px 16px;border-radius:999px;font-size:14px;
+  color:#C7D2FE;background:rgba(91,140,255,.10);border:1px solid rgba(91,140,255,.28);
+}
+
+/* ---------- Contact ---------- */
+.buttons{display:flex;flex-wrap:wrap;gap:10px;justify-content:flex-start}
+.btn{
+  display:inline-flex;align-items:center;gap:9px;padding:13px 20px;
+  border-radius:13px;border:1px solid var(--line-hi);background:var(--card);
+  color:var(--tx);font-size:15px;font-family:inherit;font-weight:500;
+  text-decoration:none;cursor:pointer;transition:transform .15s ease,border-color .15s ease,background .15s ease;
+}
+.btn:hover{transform:translateY(-2px);border-color:rgba(91,140,255,.55);background:var(--card-hi)}
+.btn:active{transform:translateY(0)}
+.btn .ico{
+  width:26px;height:26px;border-radius:8px;display:flex;align-items:center;justify-content:center;
+  font-size:11px;font-weight:700;background:rgba(91,140,255,.16);color:#A5B8FF;
+}
+.btn.bili .ico{background:rgba(251,114,153,.14);color:#FB7E9E}
+
+.contact-line{
+  margin:18px 0 0;font-size:13px;color:var(--dim);
+  font-variant-numeric:tabular-nums;
+}
+.contact-line .dot{margin:0 9px;opacity:.6}
+.contact-line a{color:var(--dim);text-decoration:none;border-bottom:1px dotted rgba(255,255,255,.22)}
+.contact-line a:hover{color:#8FB0FF;border-bottom-color:rgba(143,176,255,.6)}
+.qq-text{
+  background:none;border:0;padding:0;margin:0;font:inherit;color:var(--dim);
+  cursor:pointer;border-bottom:1px dotted rgba(255,255,255,.22);font-variant-numeric:tabular-nums;
+}
+.qq-text:hover{color:#8FB0FF;border-bottom-color:rgba(143,176,255,.6)}
+
+footer{
+  margin-top:64px;padding-top:22px;border-top:1px solid var(--line);
+  text-align:center;font-size:12.5px;color:var(--dim);
+}
+
+/* ---------- Toast ---------- */
+.toast{
+  position:fixed;left:50%;bottom:34px;transform:translate(-50%,16px);
+  padding:11px 20px;border-radius:12px;background:#1C2331;border:1px solid var(--line-hi);
+  color:var(--tx);font-size:14px;opacity:0;pointer-events:none;transition:opacity .2s,transform .2s;z-index:9;
+}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+
+@keyframes rise{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+section,footer{animation:rise .6s ease both}
+section:nth-of-type(1){animation-delay:.06s}
+section:nth-of-type(2){animation-delay:.12s}
+section:nth-of-type(3){animation-delay:.18s}
+footer{animation-delay:.24s}
+
+@media (prefers-reduced-motion:reduce){
+  *{animation:none!important;transition:none!important}
+}
+@media (max-width:420px){
+  main{padding:40px 16px 32px}
+  .grid{grid-template-columns:1fr 1fr;gap:10px}
+  .card{padding:13px 14px}
+  .card .name{font-size:14.5px}
+}
+</style>
+</head>
+<body>
+<div class="glow glow-a"></div>
+<div class="glow glow-b"></div>
+
+<main>
+  <header class="hero">
+    <div class="mark" aria-hidden="true">
+      <div class="inner">
+        <svg viewBox="0 0 64 64" fill="none">
+          <ellipse cx="28" cy="32" rx="17" ry="10.5" fill="#E6EAF2"/>
+          <path d="M44 32l13-9v18z" fill="#E6EAF2"/>
+          <circle cx="21" cy="29.5" r="2.6" fill="#0F141C"/>
+          <path d="M14 34c4 2.4 9 3 14 2.4" stroke="#0F141C" stroke-opacity=".25" stroke-width="1.6" stroke-linecap="round"/>
+        </svg>
+      </div>
+    </div>
+    <h1>秋刀鱼</h1>
+    <p class="tag">玩家 · 爱折腾的猫</p>
+    <p class="bio">三角洲行动、三国杀、Minecraft，玩得杂但都玩得开心。喜欢枪械和棋牌，也爱自己动手做点小游戏。最近在啃 AI agent，看看能玩出什么花样。</p>
+  </header>
+
+  <section>
+    <h2>在玩的游戏</h2>
+    <div class="grid">
+      <a class="card" href="https://df.qq.com/cp/a20240906fab/index-baidu.html" target="_blank" rel="noopener">
+        <span class="row"><span class="name">三角洲行动</span><span class="ext">↗</span></span>
+        <span class="note">移动端 · 射击</span></a>
+      <a class="card" href="https://x.sanguosha.com/" target="_blank" rel="noopener">
+        <span class="row"><span class="name">三国杀</span><span class="ext">↗</span></span>
+        <span class="note">卡牌 · 身份局</span></a>
+      <a class="card" href="https://rocom.qq.com/" target="_blank" rel="noopener">
+        <span class="row"><span class="name">洛克王国：世界</span><span class="ext">↗</span></span>
+        <span class="note">养成 · 冒险</span></a>
+      <a class="card" href="https://planet.mihoyo.com/home" target="_blank" rel="noopener">
+        <span class="row"><span class="name">星布谷地</span><span class="ext">↗</span></span>
+        <span class="note">模拟经营</span></a>
+      <a class="card" href="https://www.minecraft.net/zh-hans" target="_blank" rel="noopener">
+        <span class="row"><span class="name">Minecraft</span><span class="ext">↗</span></span>
+        <span class="note">沙盒 · 建造</span></a>
+      <a class="card" href="https://lolm.qq.com/main.html" target="_blank" rel="noopener">
+        <span class="row"><span class="name">LOLm</span><span class="ext">↗</span></span>
+        <span class="note">英雄联盟手游 · 辅助位</span></a>
+      <a class="card" href="https://www.konami.com/yugioh/masterduel/" target="_blank" rel="noopener">
+        <span class="row"><span class="name">游戏王</span><span class="ext">↗</span></span>
+        <span class="note">卡牌 · 构筑</span></a>
+      <a class="card" href="https://ssr.163.com/" target="_blank" rel="noopener">
+        <span class="row"><span class="name">阴阳师：百闻牌</span><span class="ext">↗</span></span>
+        <span class="note">卡牌 · 对战</span></a>
+      <a class="card" href="https://store.steampowered.com/app/753640/Outer_Wilds/" target="_blank" rel="noopener">
+        <span class="row"><span class="name">Outer Wilds</span><span class="ext">↗</span></span>
+        <span class="note">星际拓荒 · 探索</span></a>
+      <a class="card" href="https://www.maj-soul.com/#/home" target="_blank" rel="noopener">
+        <span class="row"><span class="name">雀魂麻将</span><span class="ext">↗</span></span>
+        <span class="note">棋牌 · 日麻</span></a>
+    </div>
+  </section>
+
+  <section>
+    <h2>兴趣</h2>
+    <ul class="chips">
+      <li>Furry</li>
+      <li>枪械</li>
+      <li>棋牌</li>
+      <li>DIY 游戏</li>
+      <li>AI Agent</li>
+      <li>新鲜事物</li>
+    </ul>
+  </section>
+
+  <section>
+    <h2>找我</h2>
+    <div class="buttons">
+      <button class="btn" id="copyQQ" type="button" data-qq="3474339480">
+        <span class="ico">QQ</span><span>复制 QQ 号</span>
+      </button>
+      <a class="btn" href="mailto:thecatneedfish@gmail.com">
+        <span class="ico">@</span><span>发邮件</span>
+      </a>
+      <a class="btn bili" href="https://space.bilibili.com/491842813" target="_blank" rel="noopener">
+        <span class="ico">B</span><span>B 站 · 爱猫的秋刀</span>
+      </a>
+    </div>
+
+    <p class="contact-line">
+      QQ：<button class="qq-text" type="button" data-qq="3474339480" title="点击复制">3474339480</button>
+      <span class="dot">·</span>
+      邮箱：<a href="mailto:thecatneedfish@gmail.com">thecatneedfish@gmail.com</a>
+    </p>
+  </section>
+
+  <footer>
+    秋刀鱼 · 用 GitHub Pages 托管 · 2025.12
+  </footer>
+</main>
+
+<div class="toast" id="toast">已复制</div>
+
+<script>
+(function () {
+  var toast = document.getElementById("toast");
+  var timer = null;
+
+  function showToast(msg) {
+    toast.textContent = msg;
+    toast.classList.add("on");
+    clearTimeout(timer);
+    timer = setTimeout(function () { toast.classList.remove("on"); }, 1600);
+  }
+
+  function fallbackCopy(text) {
+    var ta = document.createElement("textarea");
+    ta.value = text;
+    ta.setAttribute("readonly", "");
+    ta.style.position = "fixed";
+    ta.style.top = "-1000px";
+    document.body.appendChild(ta);
+    ta.select();
+    var ok = false;
+    try { ok = document.execCommand("copy"); } catch (e) { ok = false; }
+    document.body.removeChild(ta);
+    return ok;
+  }
+
+  function copyQQ(el) {
+    var qq = el.getAttribute("data-qq");
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(qq).then(function () {
+        showToast("QQ 号已复制：" + qq);
+      }, function () {
+        showToast(fallbackCopy(qq) ? "QQ 号已复制：" + qq : "复制失败，QQ：" + qq);
+      });
+    } else {
+      showToast(fallbackCopy(qq) ? "QQ 号已复制：" + qq : "复制失败，QQ：" + qq);
+    }
+  }
+
+  var qqTargets = document.querySelectorAll("#copyQQ, .qq-text");
+  for (var i = 0; i < qqTargets.length; i++) {
+    qqTargets[i].addEventListener("click", function () { copyQQ(this); });
+  }
+})();
+</script>
+</body>
+</html>
